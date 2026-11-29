@@ -66,6 +66,7 @@ def main():
     (root / '.github/workflows/import.yml').unlink()
     (root / '.github/scripts/import_archive.py').unlink()
     command('git', 'config', 'core.autocrlf', 'input')
+    command('git', 'config', 'core.filemode', 'false')
     command('git', 'config', 'user.name', 'github-actions[bot]')
     command('git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
     command('git', 'add', '-A')
