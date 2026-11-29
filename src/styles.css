@@ -1,0 +1,474 @@
+:root {
+  --parchment-bg: rgba(251, 246, 236, 0.88);
+  --parchment-strong: rgba(252, 248, 240, 0.96);
+  --parchment-border: rgba(255, 250, 238, 0.78);
+  --ink-main: #24303c;
+  --ink-sub: #546474;
+  --accent-amber: #c97036;
+  --shadow-card: 0 12px 34px rgba(24, 38, 56, 0.18);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #89b7d6;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.atelier-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.atelier-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================================================= */
+/* OPENING POETIC TITLE FADE (2.4s gentle arrival, zero intrusive splash!)   */
+/* ========================================================================= */
+.atelier-title-whisper {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 900ms var(--ease-silk), transform 900ms var(--ease-silk);
+}
+
+.atelier-title-whisper.faded {
+  opacity: 0;
+  transform: translate(-50%, -8px);
+}
+
+.atelier-title-whisper h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #fffaf0;
+  text-shadow: 0 2px 18px rgba(34, 54, 78, 0.42);
+}
+
+.atelier-title-whisper p {
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 250, 240, 0.9);
+  text-shadow: 0 1px 10px rgba(34, 54, 78, 0.38);
+}
+
+/* ========================================================================= */
+/* ULTRA-MINIMAL TOP STUDIO BAR (toggleable with H for pure Ref-0 inspect!)  */
+/* ========================================================================= */
+.atelier-topbar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 25;
+  transition: opacity 280ms var(--ease-silk), transform 280ms var(--ease-silk);
+}
+
+.atelier-topbar.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.atelier-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--parchment-bg);
+  border: 1px solid var(--parchment-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  font-size: 12px;
+  color: var(--ink-main);
+}
+
+.atelier-round-pill {
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--accent-amber);
+  background: rgba(201, 112, 54, 0.13);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.atelier-telemetry {
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--ink-sub);
+}
+
+.atelier-controls {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.atelier-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--parchment-border);
+  background: var(--parchment-bg);
+  color: var(--ink-main);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  transition: all 180ms var(--ease-silk);
+}
+
+.atelier-btn:hover:not(:disabled) {
+  background: var(--parchment-strong);
+  transform: translateY(-1px);
+}
+
+.atelier-btn:disabled {
+  cursor: wait;
+  opacity: 0.85;
+}
+
+.atelier-btn.active {
+  background: var(--ink-main);
+  border-color: var(--ink-main);
+  color: #fdf8ef;
+}
+
+.atelier-btn.rendering {
+  background: rgba(201, 112, 54, 0.92);
+  border-color: rgba(255, 240, 214, 0.8);
+  color: #fffaf2;
+}
+
+.spin {
+  animation: atelierSpin 950ms linear infinite;
+}
+
+@keyframes atelierSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================================================= */
+/* COMPACT BOTTOM-LEFT CAMERA PRESET BAR                                     */
+/* ========================================================================= */
+.atelier-preset-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  z-index: 25;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 32px);
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--parchment-bg);
+  border: 1px solid var(--parchment-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  transition: opacity 280ms var(--ease-silk), transform 280ms var(--ease-silk);
+}
+
+.atelier-preset-bar.hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.atelier-preset-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+
+.atelier-preset-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-main);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 160ms var(--ease-silk);
+}
+
+.atelier-preset-btn:hover {
+  background: rgba(36, 48, 60, 0.08);
+}
+
+.atelier-preset-btn.active {
+  background: var(--ink-main);
+  color: #fdf8ef;
+  box-shadow: 0 3px 10px rgba(24, 38, 56, 0.2);
+}
+
+/* ========================================================================= */
+/* FLOATING PORTAL LINTEL CARD (Appears softly above hovered/nearby arch!)   */
+/* ========================================================================= */
+.portal-lintel-card {
+  position: absolute;
+  transform: translate(-50%, 0);
+  width: min(336px, calc(100vw - 28px));
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--parchment-strong);
+  border: 1px solid rgba(255, 252, 244, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 38px rgba(20, 34, 52, 0.22);
+  z-index: 22;
+  pointer-events: auto;
+  animation: lintelRise 200ms var(--ease-silk) forwards;
+}
+
+@keyframes lintelRise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.plc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plc-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.plc-bpm {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(36, 48, 60, 0.08);
+  color: var(--ink-sub);
+  white-space: nowrap;
+}
+
+.plc-style {
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-amber);
+}
+
+.plc-instruments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.plc-inst-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-main);
+  background: rgba(36, 48, 60, 0.06);
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.plc-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(36, 48, 60, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plc-mood {
+  font-size: 11px;
+  color: var(--ink-sub);
+}
+
+.plc-enter-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms var(--ease-silk), filter 160ms;
+}
+
+.plc-enter-btn.ready {
+  background: linear-gradient(135deg, #db8042, #bd5a2b);
+  color: #fffaf2;
+  box-shadow: 0 4px 12px rgba(189, 90, 43, 0.28);
+}
+
+.plc-enter-btn.ready:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.plc-enter-btn.tbd {
+  background: rgba(36, 48, 60, 0.1);
+  color: var(--ink-sub);
+  cursor: default;
+}
+
+/* ========================================================================= */
+/* BOTTOM CONTEXTUAL WHISPER (Only appears gently when idle, never clutter!) */
+/* ========================================================================= */
+.atelier-bottom-whisper {
+  position: absolute;
+  bottom: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(28, 42, 58, 0.62);
+  border: 1px solid rgba(255, 248, 234, 0.28);
+  color: #fdf8ee;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(18, 30, 46, 0.22);
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 420ms var(--ease-silk), transform 420ms var(--ease-silk);
+}
+
+.atelier-bottom-whisper.hidden {
+  opacity: 0;
+  transform: translate(-50%, 10px);
+}
+
+/* Soft painterly golden mist overlay when stepping into Map 1 portal! */
+.portal-mist-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: radial-gradient(
+    circle at 55% 48%,
+    rgba(255, 241, 212, 0.94),
+    rgba(232, 214, 194, 0.92) 55%,
+    rgba(164, 188, 212, 0.92)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-main);
+  animation: mistBloom 700ms var(--ease-silk) forwards;
+}
+
+@keyframes mistBloom {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.portal-mist-transition h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.portal-mist-transition p {
+  font-size: 13px;
+  color: var(--ink-sub);
+  max-width: 460px;
+  text-align: center;
+  line-height: 1.65;
+}
+
+.atelier-restore-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 250, 238, 0.45);
+  background: rgba(24, 38, 56, 0.56);
+  color: #fdf8ee;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+}
