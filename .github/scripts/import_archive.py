@@ -46,15 +46,9 @@ def main():
     temporary = Path(os.environ['RUNNER_TEMP']) / 'meadow-import'
     temporary.mkdir(parents=True, exist_ok=True)
     command('gh', 'release', 'download', 'archive-transfer', '--repo', REPOSITORY,
-            '--pattern', 'archive.part*', '--pattern', 'archive.manifest.json', '--dir', str(temporary))
+            '--pattern', 'meadowsynth-v2-original.rar', '--pattern', 'archive.manifest.json', '--dir', str(temporary))
     manifest = json.loads((temporary / 'archive.manifest.json').read_text(encoding='utf-8'))
     archive = temporary / 'meadowsynth-v2-original.rar'
-    with archive.open('wb') as output:
-        for part in manifest['parts']:
-            content = (temporary / part['name']).read_bytes()
-            if len(content) != part['size'] or hashlib.sha256(content).hexdigest() != part['sha256']:
-                raise RuntimeError('Archive part failed verification: ' + part['name'])
-            output.write(content)
     with archive.open('rb') as source:
         digest = hashlib.file_digest(source, 'sha256').hexdigest()
     if archive.stat().st_size != manifest['size'] or digest != manifest['sha256']:
