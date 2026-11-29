@@ -25,7 +25,7 @@ def gh_api(method, path, data=None):
 
 def generate_source(root):
     paths = [root / name for name in ['package.json', 'index.html', 'tsconfig.json', 'vite.config.ts', '.gitignore']]
-    paths += sorted((root / 'src').rglob('*'))
+    paths += sorted((root / 'src').rglob('*'), key=lambda path: tuple(part.lower() for part in path.parts))
     parts = ['# MeadowSynth V2 — Source bundle\n\n'
              'This file is a reading copy of the imported project source and configuration. '
              'Each section identifies its original repository path. Edit the original files when developing.\n\n'
